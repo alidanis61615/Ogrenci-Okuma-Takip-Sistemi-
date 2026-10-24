@@ -6,6 +6,22 @@
 
 [![Code quality](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/workflows/ci.yml)
 
+## Ekran görüntüleri
+
+Çalışan [canlı demodan](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) alınan gerçek arayüz görüntüleri. Öğrenci adları, kitap kayıtları ve okuma istatistikleri uygulamanın **kurgusal örnek verileridir**.
+
+### Ana panel ve kayıt yönetimi
+
+![OkuTrack ana paneli: üç öğrenci, üç kitap ve toplam okuma istatistikleri](docs/media/okutrack-dashboard.jpg)
+
+### Son 7 günün okuma analizi
+
+![OkuTrack günlük okuma hedefi, yedi günlük grafik ve okuma geçmişi](docs/media/okutrack-weekly-analysis.jpg)
+
+### Öğrenci detay analizi ve veri aktarımı
+
+![OkuTrack seçili öğrencinin sayfa, süre, kitap ve okuma günü analizi; CSV ve JSON araçları](docs/media/okutrack-student-analysis.jpg)
+
 ## Bu portföy sürümündeki katkım
 
 Öğrenci, kitap ve okuma kayıtlarını; günlük hedef, öğrenci analizi ve CSV/JSON aktarımını geliştirdim. Veri kurallarını `core.js`, ekran ve depolama akışını `app.js` içinde düzenledim.
@@ -101,3 +117,5 @@ npm test
 Yedek yükleme; tam sayıları, gerçek takvim tarihlerini, benzersiz kimlikleri ve öğrenci/kitap ilişkilerini doğrular. Geçersiz veya 2 MB sınırını aşan JSON mevcut kayıtların üzerine yazılmaz. Tarayıcı depolama hatasında ekran kaydedilmemiş veriyi başarılı göstermemiş olur. Başlangıçtaki kayıtlar okunamıyorsa orijinal içerik korunur ve kurtarma indirmesi sunulur.
 
 Testler; öğrenci/kitap/okuma oluşturma, sayfa hedefi, öğrenci analizi, yeniden yükleme, bozuk yedek, kayıt kotası, ilişkili kayıtların silinmesi ve CSV formül korumasını kapsar.
+
+**İletişim:** [LinkedIn](https://www.linkedin.com/in/alidanis61615/) · [alidanis61615@gmail.com](mailto:alidanis61615@gmail.com)

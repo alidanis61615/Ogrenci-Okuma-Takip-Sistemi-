@@ -1,5 +1,11 @@
 # OkuTrack — Öğrenci Okuma Takip ve Analiz
 
+## English overview
+
+OkuTrack is a browser-based reading tracker with student and book records, daily goals, charts, CSV export and validated JSON backups. It uses vanilla JavaScript and localStorage. The live demo and test instructions are linked below.
+
+---
+
 Öğrencilerin kitap okuma alışkanlıklarını kaydetmek, günlük hedeflerini takip etmek ve okuma performanslarını analiz etmek için geliştirilen, mobil uyumlu web uygulaması.
 
 **[Canlı demoyu aç](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) · [Test senaryoları](TESTING.md) · [MIT lisansı](LICENSE)**

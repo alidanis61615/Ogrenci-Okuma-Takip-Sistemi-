@@ -6,6 +6,12 @@
 >
 > [Source code](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-) · [Automated checks](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions) · [Developer profile](https://github.com/alidanis61615)
 
+## Verified quality checks
+
+[Successful GitHub Actions run](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/runs/50492311099) — JavaScript syntax checks and automated tests passed in this recorded run. This is historical CI evidence, not a guarantee for every subsequent commit or a physical-device test.
+
+[Latest CI results](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions)
+
 ## English overview
 
 OkuTrack is a browser-based reading tracker with student and book records, daily goals, charts, CSV export and validated JSON backups. It uses vanilla JavaScript and localStorage. The live demo and test instructions are linked below.

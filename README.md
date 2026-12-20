@@ -17,9 +17,27 @@
 - Önceki JSON yedekleriyle uyumluluk.
 
 <!-- gallery:start -->
-## Ekran görüntüleri
+## Gerçek uygulama ekran görüntüleri · v1.3.0
 
-Güncel sürümün gerçek tarayıcı ekran görüntüleri başarılı doğrulama sonrasında yayınlanır.
+Aşağıdaki görseller, kurgusal demo kayıtlarıyla çalışan uygulamanın Chromium tarayıcısındaki gerçek ekran görüntüleridir. [Doğrulama belgesi](docs/media/v1.3.0/verification.json) · [Tarayıcı testleri](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/runs/50652106981)
+
+### Masaüstü paneli
+
+![OkuTrack masaüstü paneli](docs/media/v1.3.0/dashboard.jpg)
+
+### Okuma geçmişi ve öğrenci analizi
+
+![Filtreli okuma geçmişi](docs/media/v1.3.0/records.jpg)
+![Öğrenci analizi](docs/media/v1.3.0/student-analysis.jpg)
+
+### Mobil görünüm
+
+<p align="center">
+  <img src="docs/media/v1.3.0/mobile-dashboard.jpg" alt="Mobil okuma paneli" width="300">
+  <img src="docs/media/v1.3.0/mobile-goal.jpg" alt="Mobil grafik ve günlük hedef" width="300">
+</p>
+
+
 <!-- gallery:end -->
 
 ## Özellikler

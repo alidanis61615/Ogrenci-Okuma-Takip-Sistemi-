@@ -12,16 +12,16 @@
 
 [Latest CI results](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions)
 
-## Yeni sürüm — OkuTrack 1.2
+## OkuTrack 1.3 — Mobil uyum ve erişilebilirlik
 
-- Modern responsive panel, hızlı bölüm bağlantıları ve okunabilir özet kartları.
+- Yenilenmiş responsive panel, küçük ekranlarda kullanılabilir gezinme ve okunabilir özet kartları.
 - Öğrenci, kitap, tarih aralığı ve Türkçe metin aramasını birlikte kullan.
 - Filtreli kayıt, sayfa, dakika ve gün özetleri; filtreli CSV dışa aktarımı.
 - Mevcut okuma kayıtlarını kimliklerini koruyarak düzenle; silme onayı.
 - Yazdırma dostu okuma raporu (tarayıcıdan PDF olarak da kaydedilebilir).
-- Önceki JSON yedekleri ve tarayıcı kayıtlarıyla uyumludur.
+- Günlük hedef çubuğuna erişilebilir ilerleme bilgisi; haftalık grafik sütunlarına açıklayıcı etiketler.\n- Önceki JSON yedekleri ve tarayıcı kayıtlarıyla uyumludur.
 
-Yerel JavaScript sözdizimi kontrolleri ve **25/25 Node/jsdom testi** başarılıdır. Aşağıdaki görseller önceki doğrulanmış görünümü belgelemektedir.
+GitHub Actions, sözdizimi ve Node/jsdom davranış testlerini her push ve PR için denetler. **Yeni v1.3 arayüzüne ait gerçek tarayıcı ekran görüntüleri henüz eklenmemiştir.** Aşağıdaki görseller önceki sürümün mevcut arayüz kayıtlarıdır; yeni sürüm kanıtı olarak sunulmaz.
 
 ## English overview
 
@@ -37,7 +37,7 @@ OkuTrack is a browser-based reading tracker with student and book records, daily
 
 ## Ekran görüntüleri
 
-Çalışan [canlı demodan](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) alınan gerçek arayüz görüntüleri. Öğrenci adları, kitap kayıtları ve okuma istatistikleri uygulamanın **kurgusal örnek verileridir**.
+Önceki sürüme ait [canlı demodan](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) elde edilmiş arayüz görüntüleri. Öğrenci adları, kitap kayıtları ve okuma istatistikleri uygulamanın **kurgusal örnek verileridir**.
 
 ### Ana panel ve kayıt yönetimi
 
@@ -53,7 +53,7 @@ OkuTrack is a browser-based reading tracker with student and book records, daily
 
 ## Bu portföy sürümündeki katkım
 
-Öğrenci, kitap ve okuma kayıtlarını; günlük hedef, öğrenci analizi ve CSV/JSON aktarımını geliştirdim. Veri kurallarını `core.js`, ekran ve depolama akışını `app.js` içinde düzenledim.
+Öğrenci, kitap ve okuma kayıtlarını; günlük hedef, öğrenci analizi ve CSV/JSON aktarımını geliştirdim. Veri kurallarını `core.js`, ekran ve depolama akışını `app.js` içinde düzenledim. v1.3 ile arayüzün mobil/klavye erişilebilirliğini ve ilgili regresyon testlerini iyileştirdim.
 
 **Teknik kararım:** Kurulum gerektirmeyen bir web demosu için localStorage kullanmak; JSON geri yüklemesinde tarihleri, tam sayıları ve öğrenci/kitap ilişkilerini yazma işleminden önce doğrulamak.
 
@@ -93,7 +93,7 @@ OkuTrack is a browser-based reading tracker with student and book records, daily
 - **Web Storage API:** Tarayıcıda localStorage ile veri saklama.
 - **CSV / JSON:** Rapor dışa aktarma ve yedekleme.
 - **GitHub Pages:** Kurulum gerektirmeyen canlı demo.
-- **GitHub Actions:** JavaScript sözdizimi ve Node/jsdom ile 25 davranış testi.
+- **GitHub Actions:** JavaScript sözdizimi ve Node/jsdom davranış testleri.
 
 Arayüz `index.html`, stiller `styles.css`, veri ve yedek kuralları `core.js`, ekran/depolama akışı `app.js` içindedir. Uygulamayı kullanmak için paket kurulumu gerekmez; otomatik testler için Node.js ve `npm ci --ignore-scripts` kullanılır.
 
@@ -120,7 +120,7 @@ cd Ogrenci-Okuma-Takip-Sistemi-
 
 12 Ekim 2026 tarihinde kullanıcı tarafından öğrenci/kitap ekleme, okuma kaydı, grafik ve hedef güncellemesi, sayfa yenilemede veri korunması, demo verileri, öğrenci analizi, CSV indirme, JSON yedekleme/geri yükleme ve GitHub Pages erişimi çalışır olarak bildirildi.
 
-Otomatik kontroller JavaScript sözdizimini ve 25 davranış testini çalıştırır. Node testleri veri/yedek kurallarını, jsdom testleri ise formlar, analiz, yeniden yükleme ve depolama hata akışlarını denetler. Gerçek tarayıcıdaki mobil görünüm ve dosya indirme kontrolleri için [TESTING.md](TESTING.md) kullanılır.
+Otomatik kontroller JavaScript sözdizimini ve Node/jsdom davranış testlerini çalıştırır. Node testleri veri/yedek kurallarını, jsdom testleri ise formlar, analiz, yeniden yükleme ve depolama hata akışlarını denetler. Gerçek tarayıcıdaki mobil görünüm ve dosya indirme kontrolleri için [TESTING.md](TESTING.md) kullanılır.
 
 ## Veri ve kapsam
 
@@ -135,7 +135,7 @@ Kimlik doğrulama, sunucu veritabanı, sınıf yönetimi ve PDF raporları sonra
 - `core.js`: yedek doğrulama, kayıt ilişkileri, öğrenci analizi ve CSV üretimi.
 - `app.js`: formlar, görünüm ve tarayıcı depolama akışı.
 - `styles.css`: responsive arayüz.
-- `test/`: Node test runner ve jsdom ile 25 davranış testi.
+- `test/`: Node test runner ve jsdom ile kayıt, erişilebilirlik ve hata akışı davranış testleri.
 
 ```bash
 npm ci --ignore-scripts

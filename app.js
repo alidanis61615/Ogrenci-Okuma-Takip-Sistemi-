@@ -60,7 +60,7 @@ function fillSelect(id, items, placeholder, all = false) {
   const el = $(id),
     old = el.value;
   el.replaceChildren();
-  option(el, all ? "" : "", placeholder);
+  option(el, "", placeholder);
   items.forEach((x) => option(el, x.id, x.name || x.title));
   if ([...el.options].some((x) => x.value === old)) el.value = old;
 }
@@ -97,7 +97,7 @@ function removeReading(id) {
 let editingId = null;
 function selectedReadings() {
   const from = $("filterFrom").value, to = $("filterTo").value;
-  const invalid = from && to && from > to;
+  const invalid = Boolean(from && to && from > to);
   $("filterWarning").textContent = invalid ? "Başlangıç tarihi bitiş tarihinden sonra olamaz." : "";
   return invalid ? [] : Core.filterReadings(state, {
     studentId: $("filterStudent").value,
@@ -201,7 +201,13 @@ function render() {
     .filter((x) => x.date === today())
     .reduce((a, x) => a + Number(x.pages), 0);
   $("goalText").textContent = "Bugün: " + done + " / " + state.goal + " sayfa";
-  $("goalBar").style.width = Math.min(100, (100 * done) / state.goal) + "%";
+  const progress = Math.min(100, (100 * done) / state.goal);
+  $("goalBar").style.width = progress + "%";
+  $("goalBar").setAttribute("role", "progressbar");
+  $("goalBar").setAttribute("aria-valuemin", "0");
+  $("goalBar").setAttribute("aria-valuemax", String(state.goal));
+  $("goalBar").setAttribute("aria-valuenow", String(Math.min(done, state.goal)));
+  $("goalBar").setAttribute("aria-label", "Günlük okuma hedefi ilerlemesi");
   const leaderboard = $("leaderboard");
   leaderboard.replaceChildren();
   const ranking = state.students
@@ -241,6 +247,8 @@ function render() {
       stick = node("i", ""),
       label = node("span", d.slice(5));
     stick.style.height = Math.max(2, (vals[i] / max) * 100) + "px";
+    bar.setAttribute("title", d + ": " + vals[i] + " sayfa");
+    bar.setAttribute("aria-label", d + " tarihinde " + vals[i] + " sayfa");
     bar.append(n, stick, label);
     chart.append(bar);
   });

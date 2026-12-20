@@ -138,3 +138,22 @@ test("CSV supports Turkish text, quotes and spreadsheet formula protection", () 
   assert.ok(csv.includes('"\'  =SUM(A1)"'));
   assert.ok(csv.includes('"Kitap ""bir"""'));
 });
+
+test("Date, book and Turkish name search compose without mutating records", () => {
+  const data = fixture();
+  data.students[0].name = "İpek";
+  data.readings.push({...data.readings[0], id: "r2", date: "2026-10-15", pages: 40});
+  const results = Core.filterReadings(data, {query: "ipek", bookId: "b1", from: "2026-10-15", to: "2026-10-15"});
+  assert.equal(results.length, 1);
+  assert.deepEqual(Core.summarize(results), {count: 1, pages: 40, minutes: 15, days: 1});
+  assert.equal(data.readings.length, 2);
+});
+test("Editing preserves the record identifier and rejects invalid updates", () => {
+  const data = fixture();
+  const updated = Core.updateReading(data, "r1", {pages: 31, id: "forged"});
+  assert.equal(updated.readings[0].id, "r1");
+  assert.equal(updated.readings[0].pages, 31);
+  assert.equal(data.readings[0].pages, 20);
+  assert.throws(() => Core.updateReading(data, "r1", {pages: 0}));
+  assert.throws(() => Core.updateReading(data, "missing", {pages: 1}));
+});

@@ -8,14 +8,17 @@
   </head>
   <body>
     <header>
-      <h1>📚 OkuTrack</h1>
-      <p>Öğrenci Okuma Takip ve Analiz Sistemi</p>
+      <div class="header-inner">
+        <div class="brand"><div class="brand-icon" aria-hidden="true">O</div><div><h1>OkuTrack</h1><p>Öğrenci okuma takip ve analiz</p></div></div>
+        <nav aria-label="Hızlı gezinme"><a href="#overview">Genel bakış</a><a href="#records">Kayıtlar</a><a href="#insights">Analiz</a><a href="#data">Veriler</a></nav>
+      </div>
     </header>
     <main class="wrap">
       <section class="card" id="dataWarning" role="alert" hidden>
         <p id="dataWarningText"></p>
         <button id="recoveryBtn" type="button">Kurtarma yedeğini indir</button>
       </section>
+      <section class="dashboard-intro" id="overview"><div><p class="eyebrow">OKUMA GÜNLÜĞÜ</p><h2>Okuma paneli</h2><p class="muted">Öğrenci ve kitap kayıtlarını tek yerden yönet.</p></div><a class="primary-link" href="#newReading">+ Okuma kaydı</a></section>
       <section class="stats">
         <div class="card stat">
           <span>Öğrenciler</span><strong id="studentCount">0</strong>
@@ -62,8 +65,8 @@
           </form>
           <div id="books"></div>
         </section>
-        <section class="card">
-          <h2>Okuma kaydı oluştur</h2>
+        <section class="card" id="newReading">
+          <h2 id="readingHeading">Okuma kaydı oluştur</h2>
           <form id="readingForm">
             <select
               id="readingStudent"
@@ -99,7 +102,7 @@
               aria-label="Okuma tarihi"
               type="date"
               required
-            /><button>Okumayı kaydet</button>
+            /><button id="readingSave">Okumayı kaydet</button><button id="cancelEdit" type="button" class="secondary" hidden>Düzenlemeyi iptal et</button>
           </form>
         </section>
         <section class="card">
@@ -123,7 +126,7 @@
           <p class="muted">Günlük toplam okunan sayfa sayısı</p>
           <div id="chart" class="chart"></div>
         </section>
-        <section class="card wide">
+        <section class="card wide" id="records">
           <div class="row">
             <h2>Okuma geçmişi</h2>
             <select
@@ -131,6 +134,15 @@
               aria-label="Öğrenciye göre filtrele"
             ></select>
           </div>
+          <div class="filter-grid">
+            <label>Kitap<select id="filterBook" aria-label="Kitaba göre filtrele"></select></label>
+            <label>Başlangıç<input type="date" id="filterFrom" aria-label="Başlangıç tarihi"></label>
+            <label>Bitiş<input type="date" id="filterTo" aria-label="Bitiş tarihi"></label>
+            <label>Arama<input id="filterQuery" placeholder="Öğrenci veya kitap" aria-label="Kayıtlarda ara"></label>
+          </div>
+          <div class="report-summary"><div><strong id="filteredCount">0</strong><span>Kayıt</span></div><div><strong id="filteredPages">0</strong><span>Sayfa</span></div><div><strong id="filteredMinutes">0</strong><span>Dakika</span></div><div><strong id="filteredDays">0</strong><span>Gün</span></div></div>
+          <div class="toolbar filter-actions"><button type="button" class="secondary" id="resetFilters">Filtreleri temizle</button><button type="button" class="secondary" id="filteredCsvBtn">Filtreli CSV</button><button type="button" class="secondary" id="printBtn">Raporu yazdır / PDF</button></div>
+          <p id="filterWarning" role="status" class="muted"></p>
           <div id="readings"></div>
         </section>
         <section class="card wide">
@@ -138,7 +150,7 @@
           <p class="muted">Toplam okunan sayfaya göre sıralanır.</p>
           <div id="leaderboard"></div>
         </section>
-        <section class="card wide">
+        <section class="card wide" id="insights">
           <h2>Öğrenci detay analizi</h2>
           <p class="muted">
             Bir öğrenci seçerek okuma süresini, toplam sayfa sayısını ve okuduğu
@@ -182,7 +194,7 @@
             Örnek verileri yükle
           </button>
         </section>
-        <section class="card wide">
+        <section class="card wide" id="data">
           <h2>Veri yönetimi</h2>
           <p class="muted">
             Veriler bu tarayıcıda tutulur. Cihaz değiştirmeden önce JSON yedeği

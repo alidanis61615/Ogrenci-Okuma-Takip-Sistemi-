@@ -12,6 +12,17 @@
 
 [Latest CI results](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions)
 
+## Yeni sürüm — OkuTrack 1.2
+
+- Modern responsive panel, hızlı bölüm bağlantıları ve okunabilir özet kartları.
+- Öğrenci, kitap, tarih aralığı ve Türkçe metin aramasını birlikte kullan.
+- Filtreli kayıt, sayfa, dakika ve gün özetleri; filtreli CSV dışa aktarımı.
+- Mevcut okuma kayıtlarını kimliklerini koruyarak düzenle; silme onayı.
+- Yazdırma dostu okuma raporu (tarayıcıdan PDF olarak da kaydedilebilir).
+- Önceki JSON yedekleri ve tarayıcı kayıtlarıyla uyumludur.
+
+Yerel JavaScript sözdizimi kontrolleri ve **25/25 Node/jsdom testi** başarılıdır. Aşağıdaki görseller önceki doğrulanmış görünümü belgelemektedir.
+
 ## English overview
 
 OkuTrack is a browser-based reading tracker with student and book records, daily goals, charts, CSV export and validated JSON backups. It uses vanilla JavaScript and localStorage. The live demo and test instructions are linked below.
@@ -46,7 +57,7 @@ OkuTrack is a browser-based reading tracker with student and book records, daily
 
 **Teknik kararım:** Kurulum gerektirmeyen bir web demosu için localStorage kullanmak; JSON geri yüklemesinde tarihleri, tam sayıları ve öğrenci/kitap ilişkilerini yazma işleminden önce doğrulamak.
 
-**Çözdüğüm hata:** Bozuk yedeğin veya depolama kotası hatasının kaydedilmiş verileri değiştirmesini önledim. Başlangıçtaki içerik okunamıyorsa orijinal veriyi koruyup kurtarma indirmesi sunuyorum. Bu davranışları 22 Node/jsdom testiyle denetledim.
+**Çözdüğüm hata:** Bozuk yedeğin veya depolama kotası hatasının kaydedilmiş verileri değiştirmesini önledim. Başlangıçtaki içerik okunamıyorsa orijinal veriyi koruyup kurtarma indirmesi sunuyorum. Bu davranışları önceki sürümde 22 Node/jsdom testiyle denetledim.
 
 
 ## Özellikler
@@ -82,7 +93,7 @@ OkuTrack is a browser-based reading tracker with student and book records, daily
 - **Web Storage API:** Tarayıcıda localStorage ile veri saklama.
 - **CSV / JSON:** Rapor dışa aktarma ve yedekleme.
 - **GitHub Pages:** Kurulum gerektirmeyen canlı demo.
-- **GitHub Actions:** JavaScript sözdizimi ve Node/jsdom ile 22 davranış testi.
+- **GitHub Actions:** JavaScript sözdizimi ve Node/jsdom ile 25 davranış testi.
 
 Arayüz `index.html`, stiller `styles.css`, veri ve yedek kuralları `core.js`, ekran/depolama akışı `app.js` içindedir. Uygulamayı kullanmak için paket kurulumu gerekmez; otomatik testler için Node.js ve `npm ci --ignore-scripts` kullanılır.
 
@@ -109,7 +120,7 @@ cd Ogrenci-Okuma-Takip-Sistemi-
 
 12 Ekim 2026 tarihinde kullanıcı tarafından öğrenci/kitap ekleme, okuma kaydı, grafik ve hedef güncellemesi, sayfa yenilemede veri korunması, demo verileri, öğrenci analizi, CSV indirme, JSON yedekleme/geri yükleme ve GitHub Pages erişimi çalışır olarak bildirildi.
 
-Otomatik kontroller JavaScript sözdizimini ve 22 davranış testini çalıştırır. Node testleri veri/yedek kurallarını, jsdom testleri ise formlar, analiz, yeniden yükleme ve depolama hata akışlarını denetler. Gerçek tarayıcıdaki mobil görünüm ve dosya indirme kontrolleri için [TESTING.md](TESTING.md) kullanılır.
+Otomatik kontroller JavaScript sözdizimini ve 25 davranış testini çalıştırır. Node testleri veri/yedek kurallarını, jsdom testleri ise formlar, analiz, yeniden yükleme ve depolama hata akışlarını denetler. Gerçek tarayıcıdaki mobil görünüm ve dosya indirme kontrolleri için [TESTING.md](TESTING.md) kullanılır.
 
 ## Veri ve kapsam
 
@@ -124,7 +135,7 @@ Kimlik doğrulama, sunucu veritabanı, sınıf yönetimi ve PDF raporları sonra
 - `core.js`: yedek doğrulama, kayıt ilişkileri, öğrenci analizi ve CSV üretimi.
 - `app.js`: formlar, görünüm ve tarayıcı depolama akışı.
 - `styles.css`: responsive arayüz.
-- `test/`: Node test runner ve jsdom ile 22 davranış testi.
+- `test/`: Node test runner ve jsdom ile 25 davranış testi.
 
 ```bash
 npm ci --ignore-scripts

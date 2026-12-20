@@ -174,6 +174,36 @@
     };
   }
 
+  // Filter without mutating the stored records. ISO dates compare chronologically.
+  function filterReadings(state, { studentId = "", bookId = "", from = "", to = "", query = "" } = {}) {
+    const students = new Map(state.students.map(item => [item.id, item.name]));
+    const books = new Map(state.books.map(item => [item.id, item.title]));
+    const needle = query.trim().toLocaleLowerCase("tr-TR");
+    return state.readings.filter(item => {
+      const label = `${students.get(item.studentId) || ""} ${books.get(item.bookId) || ""}`.toLocaleLowerCase("tr-TR");
+      return (!studentId || item.studentId === studentId) &&
+        (!bookId || item.bookId === bookId) &&
+        (!from || item.date >= from) && (!to || item.date <= to) &&
+        (!needle || label.includes(needle));
+    }).sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function updateReading(state, id, changes) {
+    if (!state.readings.some(item => item.id === id))
+      throw new Error("Okuma kaydı bulunamadı.");
+    return validateState({ ...state, readings: state.readings.map(item =>
+      item.id === id ? { ...item, ...changes, id } : item) });
+  }
+
+  function summarize(readings) {
+    return {
+      count: readings.length,
+      pages: readings.reduce((sum, item) => sum + item.pages, 0),
+      minutes: readings.reduce((sum, item) => sum + item.minutes, 0),
+      days: new Set(readings.map(item => item.date)).size,
+    };
+  }
+
   function quoteCSV(value) {
     let result = String(value ?? "");
     if (/^[\s]*[=+@-]/.test(result) || /^[\t\r\n]/.test(result))
@@ -213,6 +243,9 @@
     removeStudent,
     removeBook,
     analysis,
+    filterReadings,
+    updateReading,
+    summarize,
     toCSV,
   };
 });

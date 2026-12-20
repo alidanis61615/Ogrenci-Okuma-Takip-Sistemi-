@@ -91,7 +91,39 @@ function removeBook(id) {
     save(Core.removeBook(state, id));
 }
 function removeReading(id) {
+  if (!confirm("Okuma kaydı silinsin mi?")) return;
   save({ ...state, readings: state.readings.filter((item) => item.id !== id) });
+}
+let editingId = null;
+function selectedReadings() {
+  const from = $("filterFrom").value, to = $("filterTo").value;
+  const invalid = from && to && from > to;
+  $("filterWarning").textContent = invalid ? "Başlangıç tarihi bitiş tarihinden sonra olamaz." : "";
+  return invalid ? [] : Core.filterReadings(state, {
+    studentId: $("filterStudent").value,
+    bookId: $("filterBook").value,
+    from, to, query: $("filterQuery").value,
+  });
+}
+function resetEditor() {
+  editingId = null;
+  $("readingForm").reset();
+  $("readingDate").value = today();
+  $("readingHeading").textContent = "Okuma kaydı oluştur";
+  $("readingSave").textContent = "Okumayı kaydet";
+  $("cancelEdit").hidden = true;
+}
+function editReading(item) {
+  editingId = item.id;
+  $("readingStudent").value = item.studentId;
+  $("readingBook").value = item.bookId;
+  $("readingPages").value = item.pages;
+  $("readingMinutes").value = item.minutes;
+  $("readingDate").value = item.date;
+  $("readingHeading").textContent = "Okuma kaydını düzenle";
+  $("readingSave").textContent = "Değişiklikleri kaydet";
+  $("cancelEdit").hidden = false;
+  $("readingStudent").focus();
 }
 function render() {
   $("dataWarning").hidden = !unreadableBackup && !initialStorageError;
@@ -125,10 +157,13 @@ function render() {
   fillSelect("readingStudent", state.students, "Öğrenci seç");
   fillSelect("readingBook", state.books, "Kitap seç");
   fillSelect("filterStudent", state.students, "Tüm öğrenciler", true);
-  const selected = $("filterStudent").value,
-    entries = state.readings
-      .filter((x) => !selected || x.studentId === selected)
-      .sort((a, b) => b.date.localeCompare(a.date));
+  fillSelect("filterBook", state.books, "Tüm kitaplar", true);
+  if (editingId && !state.readings.some(item => item.id === editingId)) resetEditor();
+  const entries = selectedReadings(), summary = Core.summarize(entries);
+  $("filteredCount").textContent = summary.count;
+  $("filteredPages").textContent = summary.pages.toLocaleString("tr-TR");
+  $("filteredMinutes").textContent = summary.minutes.toLocaleString("tr-TR");
+  $("filteredDays").textContent = summary.days;
   const area = $("readings");
   area.replaceChildren();
   if (!entries.length)
@@ -154,7 +189,11 @@ function render() {
     );
     const btn = node("button", "Sil", "danger");
     btn.onclick = () => removeReading(x.id);
-    row.append(info, btn);
+    const edit = node("button", "Düzenle", "secondary");
+    edit.onclick = () => editReading(x);
+    const controls = node("div", "", "entry-actions");
+    controls.append(edit, btn);
+    row.append(info, controls);
     area.append(row);
   });
   $("dailyGoal").value = state.goal;
@@ -252,10 +291,10 @@ $("readingForm").onsubmit = (event) => {
       minutes: Number($("readingMinutes").value),
       date: $("readingDate").value,
     };
-    if (save(Core.addReading(state, reading))) {
-      event.target.reset();
-      $("readingDate").value = today();
-    }
+    const next = editingId
+      ? Core.updateReading(state, editingId, reading)
+      : Core.addReading(state, reading);
+    if (save(next)) resetEditor();
   });
 };
 $("goalForm").onsubmit = (event) => {
@@ -263,6 +302,20 @@ $("goalForm").onsubmit = (event) => {
   save({ ...state, goal: Number($("dailyGoal").value) });
 };
 $("filterStudent").onchange = render;
+$("filterBook").onchange = render;
+$("filterFrom").onchange = render;
+$("filterTo").onchange = render;
+$("filterQuery").oninput = render;
+$("cancelEdit").onclick = resetEditor;
+$("resetFilters").onclick = () => {
+  for (const id of ["filterStudent", "filterBook", "filterFrom", "filterTo", "filterQuery"]) $(id).value = "";
+  render();
+};
+$("filteredCsvBtn").onclick = () => download(
+  Core.toCSV({ ...state, readings: selectedReadings() }),
+  "text/csv;charset=utf-8", "okutrack-filtreli-" + today() + ".csv"
+);
+$("printBtn").onclick = () => window.print();
 $("analysisStudent").onchange = render;
 $("csvBtn").onclick = () =>
   download(

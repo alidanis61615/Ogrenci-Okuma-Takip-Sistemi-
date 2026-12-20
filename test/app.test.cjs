@@ -125,3 +125,28 @@ test("Sample data renders student rankings and all seven chart days", () => {
     app.dom.window.close();
   }
 });
+
+test("Reading edit and filters preserve saved identity and update the report", () => {
+  const data = {
+    students: [{id: "s1", name: "İpek"}],
+    books: [{id: "b1", title: "Martı", author: ""}],
+    readings: [{id: "r1", studentId: "s1", bookId: "b1", date: "2026-12-20", pages: 20, minutes: 10}],
+    goal: 30
+  };
+  const app = setup(JSON.stringify(data));
+  try {
+    app.element("readings").querySelector(".secondary").click();
+    assert.equal(app.element("readingPages").value, "20");
+    app.element("readingPages").value = "36";
+    app.submit("readingForm");
+    const stored = JSON.parse(app.window.localStorage.getItem("okutrack-v1"));
+    assert.equal(stored.readings[0].id, "r1");
+    assert.equal(stored.readings[0].pages, 36);
+    assert.equal(app.element("filteredPages").textContent, "36");
+    app.element("filterQuery").value = "bulunmayan";
+    app.element("filterQuery").dispatchEvent(new app.window.Event("input"));
+    assert.equal(app.element("filteredCount").textContent, "0");
+    app.element("resetFilters").click();
+    assert.equal(app.element("filteredPages").textContent, "36");
+  } finally { app.dom.window.close(); }
+});

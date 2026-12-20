@@ -142,6 +142,15 @@
     });
   }
 
+  function updateStudent(state, id, name) {
+    if (!state.students.some(item => item.id === id)) throw new Error("Öğrenci bulunamadı.");
+    return validateState({...state, students: state.students.map(item => item.id === id ? {...item, name: name.trim()} : item)});
+  }
+  function updateBook(state, id, title, author) {
+    if (!state.books.some(item => item.id === id)) throw new Error("Kitap bulunamadı.");
+    return validateState({...state, books: state.books.map(item => item.id === id ? {...item, title: title.trim(), author: author.trim()} : item)});
+  }
+
   function addReading(state, reading) {
     return validateState({ ...state, readings: [...state.readings, reading] });
   }
@@ -240,6 +249,8 @@
     addStudent,
     addBook,
     addReading,
+    updateStudent,
+    updateBook,
     removeStudent,
     removeBook,
     analysis,

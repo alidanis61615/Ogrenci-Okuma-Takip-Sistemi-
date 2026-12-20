@@ -1,0 +1,122 @@
+name: Web portfolio
+on:
+  push:
+    branches:
+      - main
+      - feat/okutrack-portfolio-refresh-20261220
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'app.js'
+      - 'core.js'
+      - 'package*.json'
+      - 'scripts/capture_portfolio.py'
+      - 'test/**'
+      - '.github/workflows/web-portfolio.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-portfolio-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test actual browser and take screenshots
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/okutrack-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          sleep 2
+          python scripts/capture_portfolio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: okutrack-v1.3.0-browser
+          path: docs/media/v1.3.0/
+          if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: okutrack-v1.3.0-browser
+          path: docs/media/v1.3.0/
+      - name: Publish verified screenshots without overwriting concurrent changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          folder = Path("docs/media/v1.3.0")
+          v = json.loads((folder / "verification.json").read_text())
+          assert v["source_commit"] == os.environ["GITHUB_SHA"]
+          assert v["run_id"] == os.environ["GITHUB_RUN_ID"]
+          assert len(v["screenshots"]) == 5
+          for name, info in v["screenshots"].items():
+              assert hashlib.sha256((folder/name).read_bytes()).hexdigest() == info["sha256"]
+          readme = Path("README.md")
+          text = readme.read_text()
+          a, b = "<!-- gallery:start -->", "<!-- gallery:end -->"
+          gallery = """## Gerçek uygulama ekran görüntüleri · v1.3.0
+
+          Aşağıdaki görseller, kurgusal demo kayıtlarıyla çalışan uygulamanın Chromium tarayıcısındaki gerçek ekran görüntüleridir. [Doğrulama belgesi](docs/media/v1.3.0/verification.json) · [Tarayıcı testleri](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/runs/""" + os.environ["GITHUB_RUN_ID"] + """)
+
+          ### Masaüstü paneli
+
+          ![OkuTrack masaüstü paneli](docs/media/v1.3.0/dashboard.jpg)
+
+          ### Okuma geçmişi ve öğrenci analizi
+
+          ![Filtreli okuma geçmişi](docs/media/v1.3.0/records.jpg)
+          ![Öğrenci analizi](docs/media/v1.3.0/student-analysis.jpg)
+
+          ### Mobil görünüm
+
+          <p align="center">
+            <img src="docs/media/v1.3.0/mobile-dashboard.jpg" alt="Mobil okuma paneli" width="300">
+            <img src="docs/media/v1.3.0/mobile-goal.jpg" alt="Mobil grafik ve günlük hedef" width="300">
+          </p>
+
+          """
+          github = text.split(a,1)[0] + a + "\n" + gallery + "\n" + b + text.split(b,1)[1]
+          readme.write_text(github)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/media/v1.3.0
+          git commit -m "docs: publish verified OkuTrack 1.3 screenshots"
+          git push origin HEAD:main
+          # The web release packages the exact application that was tested.
+          git archive --format=zip --output=/tmp/OkuTrack-v1.3.0-web.zip "$GITHUB_SHA" index.html styles.css app.js core.js LICENSE
+          if ! gh release view v1.3.0 >/dev/null 2>&1; then
+            gh release create v1.3.0 /tmp/OkuTrack-v1.3.0-web.zip --target "$GITHUB_SHA" --title "OkuTrack v1.3.0" --notes "Responsive web dashboard, 7/30-day chart, student and book editing, verified Chromium desktop/mobile screenshots. Web app, not Android APK."
+          else
+            echo "Release v1.3.0 already exists; not overwriting it."
+          fi

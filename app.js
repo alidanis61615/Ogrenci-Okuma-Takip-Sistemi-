@@ -35,7 +35,7 @@ const node = (tag, txt, cls) => {
 };
 function save(next, allowReplacement = false) {
   try {
-    if (unreadableBackup && !allowReplacement)
+    if ((unreadableBackup !== null || initialStorageError) && !allowReplacement)
       throw new Error(
         "Önce kurtarma yedeğini indirin veya doğrulanmış bir JSON yedeği yükleyin.",
       );
@@ -60,11 +60,11 @@ function fillSelect(id, items, placeholder, all = false) {
   const el = $(id),
     old = el.value;
   el.replaceChildren();
-  option(el, all ? "" : "", placeholder);
+  option(el, "", placeholder);
   items.forEach((x) => option(el, x.id, x.name || x.title));
   if ([...el.options].some((x) => x.value === old)) el.value = old;
 }
-function list(id, items, describe, remove) {
+function list(id, items, describe, remove, edit) {
   const el = $(id);
   el.replaceChildren();
   if (!items.length) {
@@ -78,7 +78,12 @@ function list(id, items, describe, remove) {
     const btn = node("button", "Sil", "danger");
     btn.type = "button";
     btn.addEventListener("click", () => remove(item.id));
-    row.append(info, btn);
+    const controls = node("div", "", "entry-actions");
+    const editBtn = node("button", "Düzenle", "secondary");
+    editBtn.type = "button";
+    editBtn.onclick = () => edit(item);
+    controls.append(editBtn, btn);
+    row.append(info, controls);
     el.append(row);
   });
 }
@@ -94,10 +99,42 @@ function removeReading(id) {
   if (!confirm("Okuma kaydı silinsin mi?")) return;
   save({ ...state, readings: state.readings.filter((item) => item.id !== id) });
 }
-let editingId = null;
+let editingId = null, studentEditingId = null, bookEditingId = null;
+function editStudent(item) {
+  studentEditingId = item.id;
+  $("studentName").value = item.name;
+  $("studentHeading").textContent = "Öğrenciyi düzenle";
+  $("studentSave").textContent = "Değişiklikleri kaydet";
+  $("cancelStudentEdit").hidden = false;
+  $("studentName").focus();
+}
+function resetStudentEditor() {
+  studentEditingId = null;
+  $("studentForm").reset();
+  $("studentHeading").textContent = "Öğrenciler";
+  $("studentSave").textContent = "Öğrenciyi kaydet";
+  $("cancelStudentEdit").hidden = true;
+}
+function editBook(item) {
+  bookEditingId = item.id;
+  $("bookTitle").value = item.title;
+  $("bookAuthor").value = item.author;
+  $("bookHeading").textContent = "Kitabı düzenle";
+  $("bookSave").textContent = "Değişiklikleri kaydet";
+  $("cancelBookEdit").hidden = false;
+  $("bookTitle").focus();
+}
+function resetBookEditor() {
+  bookEditingId = null;
+  $("bookForm").reset();
+  $("bookHeading").textContent = "Kitaplar";
+  $("bookSave").textContent = "Kitabı kaydet";
+  $("cancelBookEdit").hidden = true;
+}
+
 function selectedReadings() {
   const from = $("filterFrom").value, to = $("filterTo").value;
-  const invalid = from && to && from > to;
+  const invalid = Boolean(from && to && from > to);
   $("filterWarning").textContent = invalid ? "Başlangıç tarihi bitiş tarihinden sonra olamaz." : "";
   return invalid ? [] : Core.filterReadings(state, {
     studentId: $("filterStudent").value,
@@ -126,11 +163,11 @@ function editReading(item) {
   $("readingStudent").focus();
 }
 function render() {
-  $("dataWarning").hidden = !unreadableBackup && !initialStorageError;
-  $("dataWarningText").textContent = unreadableBackup
+  $("dataWarning").hidden = unreadableBackup === null && !initialStorageError;
+  $("dataWarningText").textContent = unreadableBackup !== null
     ? "Kaydedilmiş veriler doğrulanamadı. Orijinal verileriniz değiştirilmedi. Kurtarma yedeğini indirip kontrol edebilirsiniz."
     : initialStorageError || "";
-  $("recoveryBtn").hidden = !unreadableBackup;
+  $("recoveryBtn").hidden = unreadableBackup === null;
 
   $("studentCount").textContent = state.students.length;
   $("bookCount").textContent = state.books.length;
@@ -140,12 +177,14 @@ function render() {
   $("minuteCount").textContent = state.readings
     .reduce((a, x) => a + Number(x.minutes), 0)
     .toLocaleString("tr-TR");
-  list("students", state.students, (x) => x.name, removeStudent);
+  list("students", state.students, (x) => x.name, removeStudent, editStudent);
+  if (studentEditingId && !state.students.some(item => item.id === studentEditingId)) resetStudentEditor();
+  if (bookEditingId && !state.books.some(item => item.id === bookEditingId)) resetBookEditor();
   list(
     "books",
     state.books,
     (x) => x.title + (x.author ? " — " + x.author : ""),
-    removeBook,
+    removeBook, editBook,
   );
   fillSelect("analysisStudent", state.students, "Öğrenci seç");
   const selectedAnalysis = $("analysisStudent").value;
@@ -201,7 +240,14 @@ function render() {
     .filter((x) => x.date === today())
     .reduce((a, x) => a + Number(x.pages), 0);
   $("goalText").textContent = "Bugün: " + done + " / " + state.goal + " sayfa";
-  $("goalBar").style.width = Math.min(100, (100 * done) / state.goal) + "%";
+  const progress = Math.min(100, (100 * done) / state.goal);
+  $("goalPercent").textContent = Math.round(progress) + "%";
+  $("goalBar").style.width = progress + "%";
+  $("goalBar").setAttribute("role", "progressbar");
+  $("goalBar").setAttribute("aria-valuemin", "0");
+  $("goalBar").setAttribute("aria-valuemax", String(state.goal));
+  $("goalBar").setAttribute("aria-valuenow", String(Math.min(done, state.goal)));
+  $("goalBar").setAttribute("aria-label", "Günlük okuma hedefi ilerlemesi");
   const leaderboard = $("leaderboard");
   leaderboard.replaceChildren();
   const ranking = state.students
@@ -216,15 +262,19 @@ function render() {
     leaderboard.append(node("p", "Henüz öğrenci eklenmedi.", "muted"));
   ranking.forEach((x, i) => {
     const row = node("div", "", "entry");
-    row.append(
-      node("strong", i + 1 + ". " + x.name),
-      node("span", x.pages + " sayfa"),
-    );
+    const rankInfo = node("div", "");
+    rankInfo.append(node("strong", i + 1 + ". " + x.name));
+    const track = node("div", "", "rank-track"), fill = node("div", "", "rank-fill");
+    fill.style.width = (ranking[0].pages ? 100 * x.pages / ranking[0].pages : 0) + "%";
+    track.setAttribute("aria-hidden", "true");
+    track.append(fill); rankInfo.append(track);
+    row.append(rankInfo, node("span", x.pages + " sayfa"));
     leaderboard.append(row);
   });
-  const days = Array.from({ length: 7 }, (_, i) => {
+  const period = $("chartRange").value === "30" ? 30 : 7;
+  const days = Array.from({ length: period }, (_, i) => {
     const d = new Date();
-    d.setDate(d.getDate() - 6 + i);
+    d.setDate(d.getDate() - period + 1 + i);
     return localDate(d);
   });
   const vals = days.map((d) =>
@@ -235,12 +285,16 @@ function render() {
     max = Math.max(1, ...vals);
   const chart = $("chart");
   chart.replaceChildren();
+  chart.classList.toggle("month", period === 30);
+  $("periodPages").textContent = vals.reduce((a, b) => a + b, 0).toLocaleString("tr-TR");
   days.forEach((d, i) => {
     const bar = node("div", "", "day"),
       n = node("span", String(vals[i])),
       stick = node("i", ""),
       label = node("span", d.slice(5));
     stick.style.height = Math.max(2, (vals[i] / max) * 100) + "px";
+    bar.setAttribute("title", d + ": " + vals[i] + " sayfa");
+    bar.setAttribute("aria-label", d + " tarihinde " + vals[i] + " sayfa");
     bar.append(n, stick, label);
     chart.append(bar);
   });
@@ -265,19 +319,15 @@ $("readingDate").value = today();
 $("studentForm").onsubmit = (event) => {
   event.preventDefault();
   action(() => {
-    if (save(Core.addStudent(state, $("studentName").value, uid())))
-      event.target.reset();
+    const next = studentEditingId ? Core.updateStudent(state, studentEditingId, $("studentName").value) : Core.addStudent(state, $("studentName").value, uid());
+    if (save(next)) resetStudentEditor();
   });
 };
 $("bookForm").onsubmit = (event) => {
   event.preventDefault();
   action(() => {
-    if (
-      save(
-        Core.addBook(state, $("bookTitle").value, $("bookAuthor").value, uid()),
-      )
-    )
-      event.target.reset();
+    const next = bookEditingId ? Core.updateBook(state, bookEditingId, $("bookTitle").value, $("bookAuthor").value) : Core.addBook(state, $("bookTitle").value, $("bookAuthor").value, uid());
+    if (save(next)) resetBookEditor();
   });
 };
 $("readingForm").onsubmit = (event) => {
@@ -300,6 +350,15 @@ $("readingForm").onsubmit = (event) => {
 $("goalForm").onsubmit = (event) => {
   event.preventDefault();
   save({ ...state, goal: Number($("dailyGoal").value) });
+};
+$("cancelStudentEdit").onclick = resetStudentEditor;
+$("cancelBookEdit").onclick = resetBookEditor;
+$("chartRange").onchange = render;
+$("recentFilter").onclick = () => {
+  const start = new Date(); start.setDate(start.getDate() - 6);
+  $("filterFrom").value = localDate(start);
+  $("filterTo").value = today();
+  render();
 };
 $("filterStudent").onchange = render;
 $("filterBook").onchange = render;

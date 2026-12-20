@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173b35" />
     <title>OkuTrack | Öğrenci Okuma Takip Sistemi</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header>
       <div class="header-inner">
-        <div class="brand"><div class="brand-icon" aria-hidden="true">O</div><div><h1>OkuTrack</h1><p>Öğrenci okuma takip ve analiz</p></div></div>
-        <nav aria-label="Hızlı gezinme"><a href="#overview">Genel bakış</a><a href="#records">Kayıtlar</a><a href="#insights">Analiz</a><a href="#data">Veriler</a></nav>
+        <div class="brand"><div class="brand-icon" aria-hidden="true">▤</div><div><h1>OkuTrack</h1><p>Öğrenci okuma takip ve analiz</p></div></div>
+        <nav aria-label="Hızlı gezinme"><a href="#overview">Genel bakış</a><a href="#manage">Kütüphane</a><a href="#records">Kayıtlar</a><a href="#insights">Analiz</a><a href="#data">Veriler</a></nav>
       </div>
     </header>
     <main class="wrap">
@@ -18,24 +19,46 @@
         <p id="dataWarningText"></p>
         <button id="recoveryBtn" type="button">Kurtarma yedeğini indir</button>
       </section>
-      <section class="dashboard-intro" id="overview"><div><p class="eyebrow">OKUMA GÜNLÜĞÜ</p><h2>Okuma paneli</h2><p class="muted">Öğrenci ve kitap kayıtlarını tek yerden yönet.</p></div><a class="primary-link" href="#newReading">+ Okuma kaydı</a></section>
+      <section class="dashboard-intro" id="overview"><div><p class="eyebrow">OKUMA TAKİP SİSTEMİ</p><h2>Okuma yolculuğun burada.</h2><p class="muted">Öğrencilerin okuma alışkanlıklarını, hedeflerini ve gelişimini takip et.</p></div><div class="hero-actions"><a class="primary-link" href="#newReading">+ Okuma kaydı</a><a class="hero-secondary" href="#demoBtn">Demoyu dene</a></div></section>
       <section class="stats">
         <div class="card stat">
-          <span>Öğrenciler</span><strong id="studentCount">0</strong>
+          <span class="stat-label"><span class="stat-icon" aria-hidden="true">👥</span>Öğrenciler</span><strong id="studentCount">0</strong>
         </div>
         <div class="card stat">
-          <span>Kitaplar</span><strong id="bookCount">0</strong>
+          <span class="stat-label"><span class="stat-icon" aria-hidden="true">▤</span>Kitaplar</span><strong id="bookCount">0</strong>
         </div>
         <div class="card stat">
-          <span>Toplam sayfa</span><strong id="pageCount">0</strong>
+          <span class="stat-label"><span class="stat-icon" aria-hidden="true">◫</span>Toplam sayfa</span><strong id="pageCount">0</strong>
         </div>
         <div class="card stat">
-          <span>Toplam dakika</span><strong id="minuteCount">0</strong>
+          <span class="stat-label"><span class="stat-icon" aria-hidden="true">◷</span>Toplam dakika</span><strong id="minuteCount">0</strong>
         </div>
       </section>
+      <div class="dashboard-grid">        <section class="card chart-card">
+          <div class="chart-head"><div><h2>Okuma etkinliği</h2><p class="muted">Günlük toplam okunan sayfa</p></div><select id="chartRange" aria-label="Grafik dönemi"><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option></select></div><div class="period-total"><strong id="periodPages">0</strong> <span>sayfa · seçili dönem</span></div>
+          <div id="chart" class="chart"></div>
+        </section>
+        <section class="card goal-card">
+          <h2>Günlük hedef</h2>
+          <p class="muted">Bugünkü toplam okuma hedefi</p>
+          <form id="goalForm">
+            <input
+              id="dailyGoal"
+              aria-label="Günlük sayfa hedefi"
+              type="number"
+              min="1"
+              max="10000"
+              required
+            /><button>Hedefi güncelle</button>
+          </form>
+          <div class="goal-meter"><strong id="goalPercent">0%</strong><p id="goalText"></p></div>
+          <div class="bar"><div class="fill" id="goalBar"></div></div>
+        </section>
+</div>
+      <div class="section-heading" id="manage"><div><h2>Öğrenci ve kitap yönetimi</h2><p class="muted">Kütüphaneni düzenle ve okuma kayıtlarını oluştur.</p></div></div>
       <div class="layout">
         <section class="card">
-          <h2>Öğrenci ekle</h2>
+          <h2 id="studentHeading">Öğrenciler</h2>
           <form id="studentForm">
             <input
               id="studentName"
@@ -43,12 +66,12 @@
               placeholder="Öğrenci adı soyadı"
               maxlength="80"
               required
-            /><button>Öğrenciyi kaydet</button>
+            /><button id="studentSave">Öğrenciyi kaydet</button><button type="button" class="secondary" id="cancelStudentEdit" hidden>İptal</button>
           </form>
           <div id="students"></div>
         </section>
         <section class="card">
-          <h2>Kitap ekle</h2>
+          <h2 id="bookHeading">Kitaplar</h2>
           <form id="bookForm">
             <input
               id="bookTitle"
@@ -61,13 +84,13 @@
               aria-label="Yazar"
               placeholder="Yazar (isteğe bağlı)"
               maxlength="100"
-            /><button>Kitabı kaydet</button>
+            /><button id="bookSave">Kitabı kaydet</button><button type="button" class="secondary" id="cancelBookEdit" hidden>İptal</button>
           </form>
           <div id="books"></div>
         </section>
-        <section class="card" id="newReading">
+        <section class="card wide reading-card" id="newReading">
           <h2 id="readingHeading">Okuma kaydı oluştur</h2>
-          <form id="readingForm">
+          <form id="readingForm" class="reading-form">
             <select
               id="readingStudent"
               aria-label="Okuma kaydı için öğrenci"
@@ -105,27 +128,6 @@
             /><button id="readingSave">Okumayı kaydet</button><button id="cancelEdit" type="button" class="secondary" hidden>Düzenlemeyi iptal et</button>
           </form>
         </section>
-        <section class="card">
-          <h2>Günlük hedef</h2>
-          <p class="muted">Günlük toplam okunan sayfa hedefini belirle.</p>
-          <form id="goalForm">
-            <input
-              id="dailyGoal"
-              aria-label="Günlük sayfa hedefi"
-              type="number"
-              min="1"
-              max="10000"
-              required
-            /><button>Hedefi güncelle</button>
-          </form>
-          <p id="goalText"></p>
-          <div class="bar"><div class="fill" id="goalBar"></div></div>
-        </section>
-        <section class="card wide">
-          <h2>Son 7 günün okuma analizi</h2>
-          <p class="muted">Günlük toplam okunan sayfa sayısı</p>
-          <div id="chart" class="chart"></div>
-        </section>
         <section class="card wide" id="records">
           <div class="row">
             <h2>Okuma geçmişi</h2>
@@ -141,7 +143,7 @@
             <label>Arama<input id="filterQuery" placeholder="Öğrenci veya kitap" aria-label="Kayıtlarda ara"></label>
           </div>
           <div class="report-summary"><div><strong id="filteredCount">0</strong><span>Kayıt</span></div><div><strong id="filteredPages">0</strong><span>Sayfa</span></div><div><strong id="filteredMinutes">0</strong><span>Dakika</span></div><div><strong id="filteredDays">0</strong><span>Gün</span></div></div>
-          <div class="toolbar filter-actions"><button type="button" class="secondary" id="resetFilters">Filtreleri temizle</button><button type="button" class="secondary" id="filteredCsvBtn">Filtreli CSV</button><button type="button" class="secondary" id="printBtn">Raporu yazdır / PDF</button></div>
+          <div class="toolbar filter-actions"><button type="button" class="secondary" id="recentFilter">Son 7 gün</button><button type="button" class="secondary" id="resetFilters">Filtreleri temizle</button><button type="button" class="secondary" id="filteredCsvBtn">Filtreli CSV</button><button type="button" class="secondary" id="printBtn">Raporu yazdır / PDF</button></div>
           <p id="filterWarning" role="status" class="muted"></p>
           <div id="readings"></div>
         </section>
@@ -214,7 +216,7 @@
         </section>
       </div>
     </main>
-    <footer>OkuTrack • Portföy projesi • HTML, CSS, JavaScript</footer>
+    <footer>OkuTrack 1.3.0 · Ali Danış · Öğrenci okuma takip sistemi</footer>
     <script src="core.js"></script>
     <script src="app.js"></script>
   </body>

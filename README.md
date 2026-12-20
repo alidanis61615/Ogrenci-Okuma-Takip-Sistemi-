@@ -1,141 +1,59 @@
-# OkuTrack — Öğrenci Okuma Takip ve Analiz
+# OkuTrack — Öğrenci Okuma Takip Sistemi
 
+Öğrencilerin kitap okuma alışkanlıklarını takip etmek, okuma hedefleri belirlemek ve performanslarını analiz etmek için geliştirilmiş responsive web uygulaması.
 
-
-> **Reading analytics | JavaScript · localStorage**
->
-> [Source code](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-) · [Automated checks](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions) · [Developer profile](https://github.com/alidanis61615)
-
-## Verified quality checks
-
-[Successful GitHub Actions run](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/runs/50492311099) — JavaScript syntax checks and automated tests passed in this recorded run. This is historical CI evidence, not a guarantee for every subsequent commit or a physical-device test.
-
-[Latest CI results](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions)
-
-## Yeni sürüm — OkuTrack 1.2
-
-- Modern responsive panel, hızlı bölüm bağlantıları ve okunabilir özet kartları.
-- Öğrenci, kitap, tarih aralığı ve Türkçe metin aramasını birlikte kullan.
-- Filtreli kayıt, sayfa, dakika ve gün özetleri; filtreli CSV dışa aktarımı.
-- Mevcut okuma kayıtlarını kimliklerini koruyarak düzenle; silme onayı.
-- Yazdırma dostu okuma raporu (tarayıcıdan PDF olarak da kaydedilebilir).
-- Önceki JSON yedekleri ve tarayıcı kayıtlarıyla uyumludur.
-
-Yerel JavaScript sözdizimi kontrolleri ve **25/25 Node/jsdom testi** başarılıdır. Aşağıdaki görseller önceki doğrulanmış görünümü belgelemektedir.
-
-## English overview
-
-OkuTrack is a browser-based reading tracker with student and book records, daily goals, charts, CSV export and validated JSON backups. It uses vanilla JavaScript and localStorage. The live demo and test instructions are linked below.
-
----
-
-Öğrencilerin kitap okuma alışkanlıklarını kaydetmek, günlük hedeflerini takip etmek ve okuma performanslarını analiz etmek için geliştirilen, mobil uyumlu web uygulaması.
-
-**[Canlı demoyu aç](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) · [Test senaryoları](TESTING.md) · [MIT lisansı](LICENSE)**
+**[Canlı uygulama](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) · [Sürümler](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/releases) · [Geliştirici](https://github.com/alidanis61615)**
 
 [![Code quality](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/workflows/ci.yml)
+[![Web portfolio](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/workflows/web-portfolio.yml/badge.svg?branch=main)](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions/workflows/web-portfolio.yml)
 
+## v1.3.0 — Yenilikler
+
+- Yeniden düzenlenen mobil uyumlu okuma paneli, özet kartları ve hedef alanı.
+- Son 7 veya 30 güne ait okuma grafiği, dönem toplamı ve öğrenci sıralaması.
+- Öğrenci ve kitap bilgilerini mevcut okuma ilişkilerini koruyarak düzenleme.
+- Tarih, öğrenci, kitap ve metin filtreleri; son 7 gün kısayolu ve filtreli istatistikler.
+- Erişilebilir hedef çubuğu, okuma kaydı düzenleme, CSV ve yazdırılabilir raporlar.
+- Önceki JSON yedekleriyle uyumluluk.
+
+<!-- gallery:start -->
 ## Ekran görüntüleri
 
-Çalışan [canlı demodan](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) alınan gerçek arayüz görüntüleri. Öğrenci adları, kitap kayıtları ve okuma istatistikleri uygulamanın **kurgusal örnek verileridir**.
-
-### Ana panel ve kayıt yönetimi
-
-![OkuTrack ana paneli: üç öğrenci, üç kitap ve toplam okuma istatistikleri](docs/media/okutrack-dashboard.jpg)
-
-### Son 7 günün okuma analizi
-
-![OkuTrack günlük okuma hedefi, yedi günlük grafik ve okuma geçmişi](docs/media/okutrack-weekly-analysis.jpg)
-
-### Öğrenci detay analizi ve veri aktarımı
-
-![OkuTrack seçili öğrencinin sayfa, süre, kitap ve okuma günü analizi; CSV ve JSON araçları](docs/media/okutrack-student-analysis.jpg)
-
-## Bu portföy sürümündeki katkım
-
-Öğrenci, kitap ve okuma kayıtlarını; günlük hedef, öğrenci analizi ve CSV/JSON aktarımını geliştirdim. Veri kurallarını `core.js`, ekran ve depolama akışını `app.js` içinde düzenledim.
-
-**Teknik kararım:** Kurulum gerektirmeyen bir web demosu için localStorage kullanmak; JSON geri yüklemesinde tarihleri, tam sayıları ve öğrenci/kitap ilişkilerini yazma işleminden önce doğrulamak.
-
-**Çözdüğüm hata:** Bozuk yedeğin veya depolama kotası hatasının kaydedilmiş verileri değiştirmesini önledim. Başlangıçtaki içerik okunamıyorsa orijinal veriyi koruyup kurtarma indirmesi sunuyorum. Bu davranışları önceki sürümde 22 Node/jsdom testiyle denetledim.
-
+Güncel sürümün gerçek tarayıcı ekran görüntüleri başarılı doğrulama sonrasında yayınlanır.
+<!-- gallery:end -->
 
 ## Özellikler
 
-| Alan | İşlevler |
+| Modül | İşlevler |
 | --- | --- |
-| Kayıt yönetimi | Öğrenci ve kitap ekleme/silme; tarih, sayfa ve dakika ile okuma kaydı |
-| İstatistikler | Öğrenci/kitap sayısı, toplam sayfa ve dakika, öğrenci sıralaması |
-| Hedef ve grafik | Günlük sayfa hedefi, ilerleme çubuğu ve son 7 günlük okuma grafiği |
-| Öğrenci analizi | Toplam sayfa, okuma süresi, farklı kitap ve okuma günü sayısı |
-| Raporlama | Excel'de açılabilen CSV okuma raporu |
-| Veri yönetimi | localStorage ile kayıt saklama; JSON yedek indirme/geri yükleme |
-| Demo | Onayla yüklenen örnek öğrenci, kitap ve okuma kayıtları |
+| Öğrenciler | Ekleme, düzenleme, silme ve bireysel analiz |
+| Kitaplar | Kitap ve yazar kaydı, düzenleme, silme |
+| Okuma takibi | Tarih, sayfa, dakika, düzenleme ve filtreler |
+| Analiz | 7/30 günlük grafik, hedef, sıralama, öğrenci özeti |
+| Raporlama | CSV, filtreli CSV, tarayıcı üzerinden PDF |
+| Veri güvenliği | Doğrulanan JSON yedekleri ve kurtarma indirmesi |
 
-## Bir dakikalık demo
+## Deneyin
 
-1. **[Canlı uygulamayı](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/)** açın.
-2. **Örnek verileri yükle** seçeneğiyle demo kayıtlarını oluşturun.
-3. Öğrenci sıralamasını ve son 7 günlük grafiği inceleyin.
-4. Bir öğrenci seçerek detay analizini açın.
-5. CSV raporunu ve JSON yedeğini indirin.
+1. [Canlı uygulamayı](https://alidanis61615.github.io/Ogrenci-Okuma-Takip-Sistemi-/) açın.
+2. **Örnek verileri yükle** düğmesiyle kurgusal demo kayıtlarını oluşturun (mevcut verilerin değiştirilmesi için onay istenir).
+3. Grafik dönemini değiştirin, kayıtları filtreleyin ve öğrenci analizini inceleyin.
 
-Örnek veri yükleme ve JSON geri yükleme mevcut tarayıcı kayıtlarının yerini alır. Kayıtlarınız varsa önce JSON yedeğini alın.
+## Teknolojiler
 
-## Kullanım
+HTML5 · CSS3 · Vanilla JavaScript · localStorage · Node.js / jsdom · Playwright / Chromium · GitHub Actions · GitHub Pages
 
-Önce öğrenci ve kitap ekleyin. Okuma kaydında öğrenci, kitap, tarih, sayfa ve dakika bilgilerini girin. Günlük hedefi belirleyerek ilerlemeyi takip edin; öğrenci filtresi ile geçmiş kayıtları inceleyin.
-
-## Teknolojiler ve yapı
-
-- **HTML5 ve CSS3:** Mobil uyumlu arayüz ve formlar.
-- **Vanilla JavaScript:** Kayıt yönetimi, öğrenci analizi, grafik ve rapor üretimi.
-- **Web Storage API:** Tarayıcıda localStorage ile veri saklama.
-- **CSV / JSON:** Rapor dışa aktarma ve yedekleme.
-- **GitHub Pages:** Kurulum gerektirmeyen canlı demo.
-- **GitHub Actions:** JavaScript sözdizimi ve Node/jsdom ile 25 davranış testi.
-
-Arayüz `index.html`, stiller `styles.css`, veri ve yedek kuralları `core.js`, ekran/depolama akışı `app.js` içindedir. Uygulamayı kullanmak için paket kurulumu gerekmez; otomatik testler için Node.js ve `npm ci --ignore-scripts` kullanılır.
-
-## Teknik incelemeye hızlı başlangıç
-
-| İnceleme | Kaynak / akış |
-| --- | --- |
-| Kayıt yönetimi ve kalıcı veri | [`app.js`](app.js): `save()`, `render()` ve localStorage |
-| Öğrenci bazında hesaplamalar ve grafik | [Öğrenci analizi](core.js): `analysis()` · [Grafik](app.js): `render()` |
-| CSV ve JSON veri aktarımı | [CSV / JSON işlemleri](core.js): `toCSV()`, `parseBackup()` ve `restoreBackup()` |
-| Yedek kontrolü | [`validateState()`](core.js): sayılar, takvim tarihleri, benzersiz kimlikler ve kayıt ilişkileri |
-| Otomatik ve manuel doğrulama | [CI iş akışı](.github/workflows/ci.yml) · [Manuel test rehberi](TESTING.md) |
-
-## Yerelde çalıştırma
+## Yerelde çalışma
 
 ```bash
 git clone https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-.git
 cd Ogrenci-Okuma-Takip-Sistemi-
+python -m http.server 8080
 ```
 
-`index.html` dosyasını modern bir tarayıcıda açın. Yerel kullanım ve canlı demo farklı tarayıcı depolama alanları kullanır; kayıt taşımak için JSON yedek alın.
+Tarayıcıdan http://localhost:8080 adresini açın.
 
-## Doğrulama
-
-12 Ekim 2026 tarihinde kullanıcı tarafından öğrenci/kitap ekleme, okuma kaydı, grafik ve hedef güncellemesi, sayfa yenilemede veri korunması, demo verileri, öğrenci analizi, CSV indirme, JSON yedekleme/geri yükleme ve GitHub Pages erişimi çalışır olarak bildirildi.
-
-Otomatik kontroller JavaScript sözdizimini ve 25 davranış testini çalıştırır. Node testleri veri/yedek kurallarını, jsdom testleri ise formlar, analiz, yeniden yükleme ve depolama hata akışlarını denetler. Gerçek tarayıcıdaki mobil görünüm ve dosya indirme kontrolleri için [TESTING.md](TESTING.md) kullanılır.
-
-## Veri ve kapsam
-
-Kayıtlar yalnızca kullanılan tarayıcıda tutulur. Kullanıcı hesabı, sunucu veritabanı, çok kullanıcılı erişim veya cihazlar arasında eşitleme bulunmaz. Tarayıcı verileri silindiğinde kayıtlar kaybolabilir; JSON yedekleme bu nedenle önemlidir.
-
-Kimlik doğrulama, sunucu veritabanı, sınıf yönetimi ve PDF raporları sonraki geliştirme hedefleridir.
-
-**Geliştirici:** [Ali Danış](https://github.com/alidanis61615) · Mobil Teknolojileri mezunu, Yazılım Geliştirici
-
-## Kod yapısı ve otomatik testler
-
-- `core.js`: yedek doğrulama, kayıt ilişkileri, öğrenci analizi ve CSV üretimi.
-- `app.js`: formlar, görünüm ve tarayıcı depolama akışı.
-- `styles.css`: responsive arayüz.
-- `test/`: Node test runner ve jsdom ile 25 davranış testi.
+## Testler ve kalite
 
 ```bash
 npm ci --ignore-scripts
@@ -143,8 +61,16 @@ npm run check
 npm test
 ```
 
-Yedek yükleme; tam sayıları, gerçek takvim tarihlerini, benzersiz kimlikleri ve öğrenci/kitap ilişkilerini doğrular. Geçersiz veya 2 MB sınırını aşan JSON mevcut kayıtların üzerine yazılmaz. Tarayıcı depolama hatasında ekran kaydedilmemiş veriyi başarılı göstermemiş olur. Başlangıçtaki kayıtlar okunamıyorsa orijinal içerik korunur ve kurtarma indirmesi sunulur.
+[Manuel test senaryoları](TESTING.md) · [Otomatik kontroller](https://github.com/alidanis61615/Ogrenci-Okuma-Takip-Sistemi-/actions)
 
-Testler; öğrenci/kitap/okuma oluşturma, sayfa hedefi, öğrenci analizi, yeniden yükleme, bozuk yedek, kayıt kotası, ilişkili kayıtların silinmesi ve CSV formül korumasını kapsar.
+Tarayıcı testi, gerçek Chromium üzerinde demo, öğrenci/kitap düzenleme, okuma kaydı, tarih filtresi, veri kalıcılığı, CSV/JSON indirme ve mobil taşma kontrollerini çalıştırır. Ekran görüntüleri yalnızca bu kontroller başarılı olduğunda yayınlanır.
 
-**İletişim:** [LinkedIn](https://www.linkedin.com/in/alidanis61615/) · [alidanis61615@gmail.com](mailto:alidanis61615@gmail.com)
+## Veri ve kapsam
+
+Uygulama yerel tarayıcı depolaması kullanır, sunucuya kayıt göndermez. Hesap, eşitleme ve çok kullanıcılı yetkilendirme bulunmaz. Tarayıcı verilerini silmeden veya cihaz değiştirmeden önce JSON yedeği alın. Bu proje web uygulamasıdır, native Android APK değildir.
+
+## English overview
+
+OkuTrack is a responsive reading tracker for managing students, books, reading sessions, daily goals and performance analytics. It provides local persistence, validated JSON backups, CSV reporting, and automated browser verification.
+
+**Geliştirici:** [Ali Danış](https://github.com/alidanis61615) · [LinkedIn](https://www.linkedin.com/in/alidanis61615/) · [MIT Lisansı](LICENSE)

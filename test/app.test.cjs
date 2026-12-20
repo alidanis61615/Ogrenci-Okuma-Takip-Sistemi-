@@ -150,3 +150,34 @@ test("Reading edit and filters preserve saved identity and update the report", (
     assert.equal(app.element("filteredPages").textContent, "36");
   } finally { app.dom.window.close(); }
 });
+
+
+test("Goal exposes accessible progress and chart bars have readable labels", () => {
+  const app = setup();
+  try {
+    app.element("demoBtn").click();
+    const goal = app.element("goalBar");
+    assert.equal(goal.getAttribute("role"), "progressbar");
+    assert.equal(goal.getAttribute("aria-valuemin"), "0");
+    assert.equal(goal.getAttribute("aria-valuemax"), "60");
+    assert.ok(Number(goal.getAttribute("aria-valuenow")) >= 0);
+    assert.equal(app.element("chart").children.length, 7);
+    for (const bar of app.element("chart").children) {
+      assert.match(bar.getAttribute("aria-label"), /tarihinde .* sayfa/);
+      assert.ok(bar.getAttribute("title"));
+    }
+  } finally { app.dom.window.close(); }
+});
+
+test("Filter warning is displayed for reversed date range", () => {
+  const app = setup();
+  try {
+    app.element("filterFrom").value = "2026-12-21";
+    app.element("filterTo").value = "2026-12-20";
+    app.element("filterTo").dispatchEvent(new app.window.Event("change"));
+    assert.match(app.element("filterWarning").textContent, /Başlangıç tarihi/);
+    assert.equal(app.element("filteredCount").textContent, "0");
+    app.element("resetFilters").click();
+    assert.equal(app.element("filterWarning").textContent, "");
+  } finally { app.dom.window.close(); }
+});
